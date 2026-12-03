@@ -59,7 +59,7 @@ function spacedRecord(record) {
 function InkHex({ id }) {
   const ink = INK_BY_ID[id];
   return (
-    <svg className={styles.hex} width="36" height="36" viewBox="0 0 40 40" role="img" aria-label={ink?.label ?? id}>
+    <svg className={styles.hex} width="46" height="46" viewBox="0 0 40 40" role="img" aria-label={ink?.label ?? id}>
       <polygon points={HEX} fill={ink?.hex ?? "#888"} />
       <polygon points={HEX} fill="none" stroke="#e3c57a" strokeWidth="1.6" />
     </svg>

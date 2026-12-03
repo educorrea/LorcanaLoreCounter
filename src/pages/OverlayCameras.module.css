@@ -144,9 +144,9 @@
 
 .record {
   margin-top: 6px;
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.6px;
   color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
@@ -236,8 +236,8 @@
 }
 
 .num {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   line-height: 1;
   color: rgba(227, 197, 122, 0.28);
   font-variant-numeric: tabular-nums;
@@ -251,7 +251,7 @@
 .active .num {
   color: #fff6df;
   font-weight: 800;
-  font-size: 16px;
+  font-size: 20px;
   text-shadow: 0 0 8px rgba(227, 197, 122, 0.85);
 }
 
