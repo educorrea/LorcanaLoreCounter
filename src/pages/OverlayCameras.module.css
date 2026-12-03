@@ -33,6 +33,40 @@
   bottom: 0;
   display: flex;
   align-items: stretch;
+  width: 264px;
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  background: var(--panel);
+  pointer-events: none;
+}
+
+.railLeft .plate {
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-size: 100% 100%, 184px 318px;
+  -webkit-mask-position: 0 0, 14px 16px;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-size: 100% 100%, 184px 318px;
+  mask-position: 0 0, 14px 16px;
+  mask-repeat: no-repeat, no-repeat;
+  mask-composite: exclude;
+}
+
+.railRight .plate {
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-size: 100% 100%, 184px 318px;
+  -webkit-mask-position: 0 0, 66px 16px;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-size: 100% 100%, 184px 318px;
+  mask-position: 0 0, 66px 16px;
+  mask-repeat: no-repeat, no-repeat;
+  mask-composite: exclude;
 }
 
 .railLeft {
@@ -41,6 +75,12 @@
 
 .railRight {
   right: 0;
+}
+
+.main,
+.track {
+  position: relative;
+  z-index: 1;
 }
 
 .main {
@@ -52,7 +92,6 @@
 
 .cap {
   height: 16px;
-  background: var(--panel);
   flex: 0 0 auto;
 }
 
@@ -64,13 +103,7 @@
 
 .camPad {
   width: 14px;
-  background: var(--panel);
   flex: 0 0 auto;
-}
-
-.identity,
-.track {
-  background: var(--panel);
 }
 
 .identity {
@@ -85,20 +118,6 @@
 .track {
   width: 52px;
   min-height: 0;
-}
-
-/* As duas colunas se sobrepõem 2px para não aparecer
-   o fio claro entre a câmera e a trilha de lore. */
-.railLeft .track {
-  margin-left: -2px;
-}
-
-.railRight .main {
-  margin-left: -2px;
-}
-
-.identity {
-  box-shadow: 0 -2px 0 0 var(--panel);
 }
 
 .won .name {
@@ -189,8 +208,15 @@
 
 .inks {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
+}
+
+.hex {
+  width: 52px;
+  height: 52px;
+  display: block;
+  object-fit: contain;
 }
 
 .seriesDiamonds {
@@ -281,13 +307,13 @@
 /* ── Rodada / tempo ── */
 .roundBar {
   position: absolute;
-  top: 36px;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: stretch;
   background: var(--panel);
-  border-radius: 16px;
+  border-radius: 0 0 16px 16px;
   overflow: hidden;
   min-width: 380px;
   z-index: 2;
