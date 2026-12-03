@@ -2,30 +2,30 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useGameState } from "../hooks/useGameState";
 import { useSyncedTimer } from "../hooks/useSyncedTimer";
-import { formatRecord } from "../constants/lorcana";
-import InkDots from "../components/InkDots";
+import { INK_BY_ID, normalizeColors } from "../constants/lorcana";
 import styles from "./OverlayCameras.module.css";
 
 const STAGE_W = 1920;
 const STAGE_H = 1080;
 const MAX_LORE = 20;
 const STEPS = Array.from({ length: MAX_LORE + 1 }, (_, i) => MAX_LORE - i);
+const HEX = "20,2 36,11 36,29 20,38 4,29 4,11";
 
 const DEMO_STATE = {
   player1: {
     name: "Jogador 1",
     lore: 9,
-    record: { wins: 6, losses: 1, draws: 0 },
-    colors: ["amethyst", "ruby"],
+    record: { wins: 2, losses: 1, draws: 1 },
+    colors: ["amethyst", "amber"],
   },
   player2: {
     name: "Jogador 2",
     lore: 14,
-    record: { wins: 5, losses: 2, draws: 0 },
-    colors: ["amber", "sapphire"],
+    record: { wins: 2, losses: 1, draws: 1 },
+    colors: ["sapphire", "amber"],
   },
   series: { type: "BO3", games: ["p2"] },
-  round: "2",
+  round: "3",
   timer: {
     durationSeconds: 50 * 60,
     remainingSeconds: 35 * 60,
@@ -47,6 +47,23 @@ function useStageScale() {
   }, []);
 
   return scale;
+}
+
+function spacedRecord(record) {
+  const wins = record?.wins ?? 0;
+  const losses = record?.losses ?? 0;
+  const draws = record?.draws ?? 0;
+  return `${wins} - ${losses} - ${draws}`;
+}
+
+function InkHex({ id }) {
+  const ink = INK_BY_ID[id];
+  return (
+    <svg className={styles.hex} width="36" height="36" viewBox="0 0 40 40" role="img" aria-label={ink?.label ?? id}>
+      <polygon points={HEX} fill={ink?.hex ?? "#888"} />
+      <polygon points={HEX} fill="none" stroke="#e3c57a" strokeWidth="1.6" />
+    </svg>
+  );
 }
 
 function Diamond({ filled }) {
@@ -74,7 +91,7 @@ function SeriesDiamonds({ playerKey, series, winsNeeded }) {
 
 function LoreTrack({ lore }) {
   return (
-    <div className={styles.track}>
+    <div className={styles.trackInner}>
       <div className={styles.trackLabel}>Vitória</div>
       <div className={styles.steps}>
         {STEPS.map((step) => {
@@ -101,7 +118,7 @@ function LoreTrack({ lore }) {
   );
 }
 
-function CameraWell({ guide, index }) {
+function CameraWell({ guide, index, inkA, inkB }) {
   const ref = useRef(null);
   const [box, setBox] = useState(null);
 
@@ -127,11 +144,11 @@ function CameraWell({ guide, index }) {
   }, [guide]);
 
   return (
-    <div ref={ref} className={`${styles.camera} ${guide ? styles.cameraGuide : ""}`}>
-      <span className={`${styles.corner} ${styles.cornerTl}`} />
-      <span className={`${styles.corner} ${styles.cornerTr}`} />
-      <span className={`${styles.corner} ${styles.cornerBl}`} />
-      <span className={`${styles.corner} ${styles.cornerBr}`} />
+    <div
+      ref={ref}
+      className={`${styles.camera} ${guide ? styles.cameraGuide : ""}`}
+      style={{ "--ink-a": INK_BY_ID[inkA]?.hex ?? "#e3c57a", "--ink-b": INK_BY_ID[inkB]?.hex ?? "#e3c57a" }}
+    >
       {guide && (
         <div className={styles.guideLabel}>
           <span>Câmera {index}</span>
@@ -146,51 +163,43 @@ function CameraWell({ guide, index }) {
   );
 }
 
-function PlayerStack({ player, playerKey, series, winsNeeded, guide, index }) {
+function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index }) {
   const won = player.lore >= MAX_LORE;
-  return (
-    <div className={styles.stack}>
-      <CameraWell guide={guide} index={index} />
-      <div className={`${styles.card} ${won ? styles.won : ""}`}>
-        <div className={styles.identity}>
-          <div className={styles.name}>{player.name}</div>
-          <div className={styles.meta}>
-            <InkDots colors={player.colors} size={30} />
-            <span className={styles.record}>{formatRecord(player.record)}</span>
-          </div>
+  const [inkA, inkB] = normalizeColors(player.colors);
+  const main = (
+    <div className={styles.main}>
+      <div className={styles.cap} />
+      <div className={styles.camRow}>
+        <div className={styles.camPad} />
+        <CameraWell guide={guide} index={index} inkA={inkA} inkB={inkB} />
+        <div className={styles.camPad} />
+      </div>
+      <div className={`${styles.identity} ${won ? styles.won : ""}`}>
+        <div className={styles.name}>{player.name}</div>
+        <div className={styles.record}>{spacedRecord(player.record)}</div>
+        <div className={styles.ornament} aria-hidden="true">
+          <span />
+          <i />
+          <span />
         </div>
-        <div className={`${styles.loreBlock} ${won ? styles.loreWon : ""}`}>
-          <span className={styles.loreCaption}>Lore</span>
-          <span className={styles.loreValue}>{player.lore}</span>
-          <SeriesDiamonds playerKey={playerKey} series={series} winsNeeded={winsNeeded} />
+        <div className={styles.inks}>
+          <InkHex id={inkA} />
+          <InkHex id={inkB} />
         </div>
+        <SeriesDiamonds playerKey={playerKey} series={series} winsNeeded={winsNeeded} />
       </div>
     </div>
   );
-}
-
-function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index }) {
-  const won = player.lore >= MAX_LORE;
-  const stack = (
-    <PlayerStack
-      player={player}
-      playerKey={playerKey}
-      series={series}
-      winsNeeded={winsNeeded}
-      guide={guide}
-      index={index}
-    />
-  );
   const track = (
-    <div className={`${styles.trackShell} ${won ? styles.won : ""}`}>
+    <div className={`${styles.track} ${won ? styles.won : ""}`}>
       <LoreTrack lore={player.lore} />
     </div>
   );
 
   return (
     <aside className={`${styles.rail} ${side === "left" ? styles.railLeft : styles.railRight}`}>
-      {side === "left" ? stack : track}
-      {side === "left" ? track : stack}
+      {side === "left" ? main : track}
+      {side === "left" ? track : main}
     </aside>
   );
 }
@@ -237,11 +246,7 @@ export default function OverlayCameras() {
   return (
     <div className={styles.viewport}>
       <div className={styles.scaleBox} style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
-        <div
-          className={styles.stage}
-          data-stage
-          style={{ transform: `scale(${scale})` }}
-        >
+        <div className={styles.stage} data-stage style={{ transform: `scale(${scale})` }}>
           <RoundClock round={state.round} timer={state.timer} />
           <PlayerRail
             side="left"

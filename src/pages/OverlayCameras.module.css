@@ -10,7 +10,6 @@
 
 .scaleBox {
   position: relative;
-  flex: none;
 }
 
 .stage {
@@ -20,109 +19,108 @@
   width: 1920px;
   height: 1080px;
   transform-origin: top left;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: Georgia, "Liberation Serif", "Times New Roman", serif;
   -webkit-font-smoothing: antialiased;
+  --gold: #e3c57a;
+  --gold-dim: rgba(227, 197, 122, 0.55);
+  --panel: #100c18;
 }
 
-/* ── Laterais ── */
+/* ── Laterais, de cima a baixo ── */
 .rail {
   position: absolute;
-  top: 28px;
-  bottom: 28px;
+  top: 0;
+  bottom: 0;
   display: flex;
-  gap: 8px;
   align-items: stretch;
 }
 
 .railLeft {
-  left: 28px;
+  left: 0;
 }
 
 .railRight {
-  right: 28px;
+  right: 0;
 }
 
-.stack {
-  width: 300px;
+.main {
+  width: 188px;
   display: flex;
   flex-direction: column;
-  align-self: flex-start;
-}
-
-.card,
-.trackShell {
-  background: #0c1428;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  padding: 14px 14px 16px;
-  border-top: none;
-  border-radius: 0 0 14px 14px;
-}
-
-.trackShell {
-  width: 76px;
   min-height: 0;
-  border-radius: 14px;
 }
 
-.won {
-  border-color: rgba(167, 139, 250, 0.7);
-  background: #1a1038;
+.cap {
+  height: 16px;
+  background: var(--panel);
+  flex: 0 0 auto;
 }
 
-/* ── Câmera ── */
+.camRow {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+}
+
+.camPad {
+  width: 14px;
+  background: var(--panel);
+  flex: 0 0 auto;
+}
+
+.identity,
+.track {
+  background: var(--panel);
+}
+
+.identity {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 12px 20px;
+  min-height: 0;
+}
+
+.track {
+  width: 52px;
+  min-height: 0;
+}
+
+.won .name {
+  color: #fff6df;
+}
+
+/* ── Câmera em pé. O miolo fica transparente de propósito. ── */
 .camera {
   position: relative;
-  width: 100%;
-  height: 169px;
-  flex: 0 0 auto;
-  border-radius: 14px 14px 0 0;
+  width: 160px;
+  height: 372px;
+  border-radius: 26px;
   background: transparent;
-  border: 1px solid rgba(167, 139, 250, 0.55);
+  flex: 0 0 auto;
 }
 
-.cameraGuide {
-  background: rgba(167, 139, 250, 0.16);
-  border-style: dashed;
-  border-color: rgba(196, 181, 253, 0.95);
-}
-
-.corner {
+.camera::before {
+  content: "";
   position: absolute;
-  width: 16px;
-  height: 16px;
-  border-color: #c4b5fd;
-  border-style: solid;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: linear-gradient(180deg, var(--ink-a), var(--ink-b));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
   pointer-events: none;
 }
 
-.cornerTl {
-  top: 5px;
-  left: 5px;
-  border-width: 2px 0 0 2px;
-}
-
-.cornerTr {
-  top: 5px;
-  right: 5px;
-  border-width: 2px 2px 0 0;
-}
-
-.cornerBl {
-  bottom: 5px;
-  left: 5px;
-  border-width: 0 0 2px 2px;
-}
-
-.cornerBr {
-  bottom: 5px;
-  right: 5px;
-  border-width: 0 2px 2px 0;
+.cameraGuide {
+  background: rgba(227, 197, 122, 0.14);
 }
 
 .guideLabel {
@@ -132,124 +130,109 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  color: #efeaff;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.4px;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+  text-align: center;
 }
 
 .guideLabel small {
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   text-transform: none;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 246, 223, 0.8);
 }
 
-/* ── Identidade ── */
-.identity {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 4px 0;
-}
-
+/* ── Nome, campanha, tintas, série ── */
 .name {
   max-width: 100%;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.94);
+  color: var(--gold);
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.meta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
 .record {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.4px;
-  color: rgba(255, 255, 255, 0.78);
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
 
-.loreBlock {
-  margin-top: 12px;
+.ornament {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 7px;
+  width: 86px;
+  margin: 12px 0 10px;
 }
 
-.loreCaption {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.38);
+.ornament span {
+  flex: 1;
+  height: 1px;
+  background: var(--gold-dim);
 }
 
-.loreValue {
-  font-size: 92px;
-  font-weight: 900;
-  line-height: 0.88;
-  letter-spacing: -3px;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
+.ornament i {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex: 0 0 auto;
 }
 
-.loreWon .loreValue {
-  color: #c4b5fd;
+.inks {
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
 .seriesDiamonds {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   justify-content: center;
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 .diamond polygon {
   fill: transparent;
-  stroke: rgba(255, 255, 255, 0.32);
-  stroke-width: 1.5;
+  stroke: var(--gold);
+  stroke-width: 1.4;
 }
 
 .diamondFilled polygon {
-  fill: #a78bfa;
-  stroke: #a78bfa;
+  fill: var(--gold);
+  stroke: var(--gold);
 }
 
-/* ── Trilha de lore ── */
-.track {
+/* ── Trilha 20 → 0 ── */
+.trackInner {
   height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 10px 0 12px;
+  padding: 14px 0 16px;
   min-height: 0;
 }
 
 .trackLabel {
   flex: 0 0 auto;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.6px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--gold);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .steps {
@@ -259,7 +242,7 @@
   justify-content: space-between;
   width: 100%;
   min-height: 0;
-  margin: 6px 0;
+  margin: 8px 0;
 }
 
 .step {
@@ -271,52 +254,46 @@
 }
 
 .num {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1;
-  color: rgba(255, 255, 255, 0.16);
+  color: rgba(227, 197, 122, 0.28);
   font-variant-numeric: tabular-nums;
-  transition: color 0.2s ease, text-shadow 0.2s ease, font-size 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .filled .num {
-  color: rgba(196, 181, 253, 0.72);
+  color: rgba(227, 197, 122, 0.92);
 }
 
 .active .num {
-  color: #fff;
-  font-weight: 900;
-  font-size: 18px;
-  text-shadow: 0 0 10px rgba(167, 139, 250, 0.9), 0 0 18px rgba(167, 139, 250, 0.45);
+  color: #fff6df;
+  font-weight: 800;
+  font-size: 16px;
+  text-shadow: 0 0 8px rgba(227, 197, 122, 0.85);
 }
 
 .win .num {
-  color: rgba(167, 139, 250, 0.35);
+  color: rgba(227, 197, 122, 0.4);
 }
 
-.win.filled .num {
-  color: #c4b5fd;
-}
-
+.win.filled .num,
 .win.active .num {
-  color: #e9d5ff;
-  text-shadow: 0 0 12px rgba(167, 139, 250, 0.95), 0 0 22px rgba(167, 139, 250, 0.55);
+  color: #fff6df;
 }
 
 /* ── Rodada / tempo ── */
 .roundBar {
   position: absolute;
-  top: 28px;
+  top: 36px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: stretch;
-  background: #0c1428;
-  border: 1px solid rgba(167, 139, 250, 0.35);
-  border-radius: 12px;
+  background: var(--panel);
+  border-radius: 16px;
   overflow: hidden;
-  min-width: 420px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  min-width: 380px;
   z-index: 2;
 }
 
@@ -326,41 +303,33 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px 22px 12px;
-  gap: 2px;
+  padding: 12px 28px 14px;
+  gap: 3px;
 }
 
 .roundDivider {
   width: 1px;
-  background: rgba(255, 255, 255, 0.12);
+  margin: 12px 0;
+  background: rgba(227, 197, 122, 0.35);
 }
 
 .roundLabel {
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--gold);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-.roundValue {
-  font-size: 20px;
-  font-weight: 800;
-  color: #fff;
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
+.roundValue,
 .timeValue {
-  font-variant-numeric: tabular-nums;
   font-size: 26px;
-  font-weight: 900;
-  color: #c4b5fd;
-  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
 }
 
 .timeExpired {
-  color: #f87171;
+  color: #f0a3a8;
 }

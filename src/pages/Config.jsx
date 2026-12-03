@@ -270,7 +270,7 @@ export default function Config() {
               </a>
             </div>
             <p className={styles.overlayHint}>
-              O overlay de sempre segue em Ver Overlay. No novo, encaixe a câmera de cada jogador atrás da página, no retângulo.{" "}
+              O overlay de sempre segue em Ver Overlay. No novo, encaixe a câmera de cada jogador atrás da página, no retângulo em pé.{" "}
               <a href="/overlay/cameras?guia=1" target="_blank" rel="noopener noreferrer">
                 Abrir com marcas
               </a>{" "}
