@@ -265,7 +265,17 @@ export default function Config() {
               <a className={styles.overlayLink} href="/overlay/full" target="_blank" rel="noopener noreferrer">
                 Ver Overlay
               </a>
+              <a className={styles.overlayLink} href="/overlay/cameras" target="_blank" rel="noopener noreferrer">
+                Overlay com câmeras
+              </a>
             </div>
+            <p className={styles.overlayHint}>
+              O overlay de sempre segue em Ver Overlay. No novo, encaixe a câmera de cada jogador atrás da página, no retângulo em pé.{" "}
+              <a href="/overlay/cameras?guia=1" target="_blank" rel="noopener noreferrer">
+                Abrir com marcas
+              </a>{" "}
+              para alinhar.
+            </p>
             <a className={styles.contadorLink} href="/timer" target="_blank" rel="noopener noreferrer">
               Abrir Tempo na TV
             </a>

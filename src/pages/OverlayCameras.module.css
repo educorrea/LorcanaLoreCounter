@@ -1,0 +1,317 @@
+.viewport {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scaleBox {
+  position: relative;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  --gold: #e3c57a;
+  --gold-dim: rgba(227, 197, 122, 0.55);
+  --panel: #100c18;
+}
+
+/* ── Laterais, de cima a baixo ── */
+.rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.railLeft {
+  left: 0;
+}
+
+.railRight {
+  right: 0;
+}
+
+.main {
+  width: 212px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cap {
+  height: 16px;
+  background: var(--panel);
+  flex: 0 0 auto;
+}
+
+.camRow {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+}
+
+.camPad {
+  width: 14px;
+  background: var(--panel);
+  flex: 0 0 auto;
+}
+
+.identity,
+.track {
+  background: var(--panel);
+}
+
+.identity {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 12px 20px;
+  min-height: 0;
+}
+
+.track {
+  width: 52px;
+  min-height: 0;
+}
+
+.won .name {
+  color: #fff6df;
+}
+
+/* ── Câmera em pé. O miolo fica transparente de propósito. ── */
+.camera {
+  position: relative;
+  width: 184px;
+  height: 318px;
+  background: transparent;
+  flex: 0 0 auto;
+}
+
+.cameraGuide {
+  outline: 1px dashed rgba(227, 197, 122, 0.85);
+  background: rgba(227, 197, 122, 0.12);
+}
+
+.guideLabel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.guideLabel small {
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  text-transform: none;
+  color: rgba(255, 246, 223, 0.8);
+}
+
+/* ── Nome, campanha, tintas, série ── */
+.name {
+  max-width: 100%;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 86px;
+  margin: 12px 0 10px;
+}
+
+.ornament span {
+  flex: 1;
+  height: 1px;
+  background: var(--gold-dim);
+}
+
+.ornament i {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+}
+
+.inks {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.seriesDiamonds {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.diamond polygon {
+  fill: transparent;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
+
+.diamondFilled polygon {
+  fill: var(--gold);
+  stroke: var(--gold);
+}
+
+/* ── Trilha 20 → 0 ── */
+.trackInner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0 16px;
+  min-height: 0;
+}
+
+.trackLabel {
+  flex: 0 0 auto;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.steps {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 0;
+  margin: 8px 0;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.num {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(227, 197, 122, 0.28);
+  font-variant-numeric: tabular-nums;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.filled .num {
+  color: rgba(227, 197, 122, 0.92);
+}
+
+.active .num {
+  color: #fff6df;
+  font-weight: 800;
+  font-size: 16px;
+  text-shadow: 0 0 8px rgba(227, 197, 122, 0.85);
+}
+
+.win .num {
+  color: rgba(227, 197, 122, 0.4);
+}
+
+.win.filled .num,
+.win.active .num {
+  color: #fff6df;
+}
+
+/* ── Rodada / tempo ── */
+.roundBar {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  background: var(--panel);
+  border-radius: 16px;
+  overflow: hidden;
+  min-width: 380px;
+  z-index: 2;
+}
+
+.roundBlock {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px 14px;
+  gap: 3px;
+}
+
+.roundDivider {
+  width: 1px;
+  margin: 12px 0;
+  background: rgba(227, 197, 122, 0.35);
+}
+
+.roundLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.roundValue,
+.timeValue {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeExpired {
+  color: #f0a3a8;
+}
