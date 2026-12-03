@@ -761,6 +761,19 @@
   flex: 1 1 100%;
 }
 
+.overlayHint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.overlayHint a {
+  color: #c4b5fd;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .contadorLink {
   display: flex;
   align-items: center;
