@@ -9,7 +9,14 @@ const STAGE_W = 1920;
 const STAGE_H = 1080;
 const MAX_LORE = 20;
 const STEPS = Array.from({ length: MAX_LORE + 1 }, (_, i) => MAX_LORE - i);
-const HEX = "20,2 36,11 36,29 20,38 4,29 4,11";
+const INK_ICON = {
+  amber: "/inks/amber.png",
+  amethyst: "/inks/amethyst.png",
+  emerald: "/inks/emerald.png",
+  ruby: "/inks/ruby.png",
+  sapphire: "/inks/sapphire.png",
+  steel: "/inks/steel.png",
+};
 
 const DEMO_STATE = {
   player1: {
@@ -59,10 +66,7 @@ function spacedRecord(record) {
 function InkHex({ id }) {
   const ink = INK_BY_ID[id];
   return (
-    <svg className={styles.hex} width="46" height="46" viewBox="0 0 40 40" role="img" aria-label={ink?.label ?? id}>
-      <polygon points={HEX} fill={ink?.hex ?? "#888"} />
-      <polygon points={HEX} fill="none" stroke="#e3c57a" strokeWidth="1.6" />
-    </svg>
+    <img className={styles.hex} src={INK_ICON[id] ?? INK_ICON.amber} alt={ink?.label ?? id} />
   );
 }
 
@@ -194,6 +198,7 @@ function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index 
 
   return (
     <aside className={`${styles.rail} ${side === "left" ? styles.railLeft : styles.railRight}`}>
+      <div className={styles.plate} aria-hidden="true" />
       {side === "left" ? main : track}
       {side === "left" ? track : main}
     </aside>
