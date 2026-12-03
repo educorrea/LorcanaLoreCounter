@@ -87,6 +87,20 @@
   min-height: 0;
 }
 
+/* As duas colunas se sobrepõem 2px para não aparecer
+   o fio claro entre a câmera e a trilha de lore. */
+.railLeft .track {
+  margin-left: -2px;
+}
+
+.railRight .main {
+  margin-left: -2px;
+}
+
+.identity {
+  box-shadow: 0 -2px 0 0 var(--panel);
+}
+
 .won .name {
   color: #fff6df;
 }
