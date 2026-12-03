@@ -118,7 +118,7 @@ function LoreTrack({ lore }) {
   );
 }
 
-function CameraWell({ guide, index, inkA, inkB }) {
+function CameraWell({ guide, index }) {
   const ref = useRef(null);
   const [box, setBox] = useState(null);
 
@@ -144,11 +144,7 @@ function CameraWell({ guide, index, inkA, inkB }) {
   }, [guide]);
 
   return (
-    <div
-      ref={ref}
-      className={`${styles.camera} ${guide ? styles.cameraGuide : ""}`}
-      style={{ "--ink-a": INK_BY_ID[inkA]?.hex ?? "#e3c57a", "--ink-b": INK_BY_ID[inkB]?.hex ?? "#e3c57a" }}
-    >
+    <div ref={ref} className={`${styles.camera} ${guide ? styles.cameraGuide : ""}`}>
       {guide && (
         <div className={styles.guideLabel}>
           <span>Câmera {index}</span>
@@ -171,7 +167,7 @@ function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index 
       <div className={styles.cap} />
       <div className={styles.camRow}>
         <div className={styles.camPad} />
-        <CameraWell guide={guide} index={index} inkA={inkA} inkB={inkB} />
+        <CameraWell guide={guide} index={index} />
         <div className={styles.camPad} />
       </div>
       <div className={`${styles.identity} ${won ? styles.won : ""}`}>
