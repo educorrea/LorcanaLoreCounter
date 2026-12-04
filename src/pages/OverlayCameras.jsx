@@ -72,7 +72,7 @@ function InkHex({ id }) {
 
 function Diamond({ filled }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 20 20" className={`${styles.diamond} ${filled ? styles.diamondFilled : ""}`}>
+    <svg width="26" height="26" viewBox="0 0 20 20" className={`${styles.diamond} ${filled ? styles.diamondFilled : ""}`}>
       <polygon points="10,1 19,10 10,19 1,10" />
     </svg>
   );
@@ -193,7 +193,6 @@ function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index 
 
   return (
     <aside className={`${styles.rail} ${side === "left" ? styles.railLeft : styles.railRight}`}>
-      <div className={styles.plate} aria-hidden="true" />
       {side === "left" ? main : track}
       {side === "left" ? track : main}
     </aside>

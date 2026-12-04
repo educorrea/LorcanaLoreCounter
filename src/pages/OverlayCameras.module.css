@@ -36,39 +36,6 @@
   width: 264px;
 }
 
-.plate {
-  position: absolute;
-  inset: 0;
-  background: var(--panel);
-  pointer-events: none;
-}
-
-.railLeft .plate {
-  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
-  -webkit-mask-size: 100% 100%, 212px 334px;
-  -webkit-mask-position: 0 0, 0 0;
-  -webkit-mask-repeat: no-repeat, no-repeat;
-  -webkit-mask-composite: xor;
-  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
-  mask-size: 100% 100%, 212px 334px;
-  mask-position: 0 0, 0 0;
-  mask-repeat: no-repeat, no-repeat;
-  mask-composite: exclude;
-}
-
-.railRight .plate {
-  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
-  -webkit-mask-size: 100% 100%, 212px 334px;
-  -webkit-mask-position: 0 0, 52px 0;
-  -webkit-mask-repeat: no-repeat, no-repeat;
-  -webkit-mask-composite: xor;
-  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
-  mask-size: 100% 100%, 212px 334px;
-  mask-position: 0 0, 52px 0;
-  mask-repeat: no-repeat, no-repeat;
-  mask-composite: exclude;
-}
-
 .railLeft {
   left: 0;
 }
@@ -84,10 +51,15 @@
 }
 
 .main {
-  width: 212px;
+  width: 214px;
+  flex: 0 0 214px;
   display: flex;
   flex-direction: column;
   min-height: 0;
+}
+
+.railRight .main {
+  margin-left: -2px;
 }
 
 .identity {
@@ -95,13 +67,24 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 18px 12px 20px;
+  justify-content: flex-start;
+  gap: 28px;
+  padding: 32px 12px 32px;
   min-height: 0;
+  background: var(--panel);
+  z-index: 1;
 }
 
 .track {
   width: 52px;
+  flex: 0 0 52px;
   min-height: 0;
+  background: var(--panel);
+  z-index: 2;
+}
+
+.railLeft .track {
+  margin-left: -2px;
 }
 
 .won .name {
@@ -148,7 +131,7 @@
 /* ── Nome, campanha, tintas, série ── */
 .name {
   max-width: 100%;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -160,8 +143,7 @@
 }
 
 .record {
-  margin-top: 6px;
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: 0.6px;
   color: var(--gold);
@@ -172,8 +154,8 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  width: 86px;
-  margin: 12px 0 10px;
+  width: 92px;
+  margin: 2px 0;
 }
 
 .ornament span {
@@ -197,17 +179,16 @@
 }
 
 .hex {
-  width: 52px;
-  height: 52px;
+  width: 60px;
+  height: 60px;
   display: block;
   object-fit: contain;
 }
 
 .seriesDiamonds {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   justify-content: center;
-  margin-top: 12px;
 }
 
 .diamond polygon {
