@@ -45,26 +45,26 @@
 
 .railLeft .plate {
   -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
-  -webkit-mask-size: 100% 100%, 184px 318px;
-  -webkit-mask-position: 0 0, 14px 16px;
+  -webkit-mask-size: 100% 100%, 212px 334px;
+  -webkit-mask-position: 0 0, 0 0;
   -webkit-mask-repeat: no-repeat, no-repeat;
   -webkit-mask-composite: xor;
   mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
-  mask-size: 100% 100%, 184px 318px;
-  mask-position: 0 0, 14px 16px;
+  mask-size: 100% 100%, 212px 334px;
+  mask-position: 0 0, 0 0;
   mask-repeat: no-repeat, no-repeat;
   mask-composite: exclude;
 }
 
 .railRight .plate {
   -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
-  -webkit-mask-size: 100% 100%, 184px 318px;
-  -webkit-mask-position: 0 0, 66px 16px;
+  -webkit-mask-size: 100% 100%, 212px 334px;
+  -webkit-mask-position: 0 0, 52px 0;
   -webkit-mask-repeat: no-repeat, no-repeat;
   -webkit-mask-composite: xor;
   mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
-  mask-size: 100% 100%, 184px 318px;
-  mask-position: 0 0, 66px 16px;
+  mask-size: 100% 100%, 212px 334px;
+  mask-position: 0 0, 52px 0;
   mask-repeat: no-repeat, no-repeat;
   mask-composite: exclude;
 }
@@ -90,22 +90,6 @@
   min-height: 0;
 }
 
-.cap {
-  height: 16px;
-  flex: 0 0 auto;
-}
-
-.camRow {
-  display: flex;
-  align-items: stretch;
-  flex: 0 0 auto;
-}
-
-.camPad {
-  width: 14px;
-  flex: 0 0 auto;
-}
-
 .identity {
   flex: 1 1 auto;
   display: flex;
@@ -127,8 +111,8 @@
 /* ── Câmera em pé. O miolo fica transparente de propósito. ── */
 .camera {
   position: relative;
-  width: 184px;
-  height: 318px;
+  width: 100%;
+  height: 334px;
   background: transparent;
   flex: 0 0 auto;
 }

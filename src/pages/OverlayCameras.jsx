@@ -168,12 +168,7 @@ function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index 
   const [inkA, inkB] = normalizeColors(player.colors);
   const main = (
     <div className={styles.main}>
-      <div className={styles.cap} />
-      <div className={styles.camRow}>
-        <div className={styles.camPad} />
-        <CameraWell guide={guide} index={index} />
-        <div className={styles.camPad} />
-      </div>
+      <CameraWell guide={guide} index={index} />
       <div className={`${styles.identity} ${won ? styles.won : ""}`}>
         <div className={styles.name}>{player.name}</div>
         <div className={styles.record}>{spacedRecord(player.record)}</div>
