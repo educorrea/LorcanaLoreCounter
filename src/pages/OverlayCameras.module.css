@@ -284,8 +284,7 @@
   transform: translateX(-50%);
   display: flex;
   align-items: stretch;
-  background: linear-gradient(180deg, var(--board-top) 0%, var(--board) 55%, var(--board-bottom) 100%);
-  box-shadow: inset 0 -1px 0 rgba(150, 110, 40, 0.35), 0 8px 16px rgba(40, 24, 8, 0.12);
+  background: var(--panel);
   border-radius: 0 0 16px 16px;
   overflow: hidden;
   min-width: 380px;
@@ -305,7 +304,7 @@
 .roundDivider {
   width: 1px;
   margin: 12px 0;
-  background: var(--ink-dim);
+  background: rgba(227, 197, 122, 0.35);
 }
 
 .roundLabel {
@@ -313,7 +312,7 @@
   font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--gold);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -321,10 +320,10 @@
 .timeValue {
   font-size: 26px;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
 
 .timeExpired {
-  color: #8d3040;
+  color: #f0a3a8;
 }
