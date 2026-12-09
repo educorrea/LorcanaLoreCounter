@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { ref, onValue, set, get, update } from "firebase/database";
 import { db } from "../firebase";
-import { readColors } from "../constants/lorcana";
+import { colorsToStore, readColors } from "../constants/lorcana";
 
 export const MAX_LORE = 20;
 
@@ -179,7 +179,7 @@ export function useGameState(matchId = "default") {
 
   const updateColors = useCallback(async (player, colors) => {
     const key = player === 1 ? "player1" : "player2";
-    await set(ref(db, `matches/${matchId}/${key}/colors`), readColors(colors));
+    await set(ref(db, `matches/${matchId}/${key}/colors`), colorsToStore(colors));
   }, [matchId]);
 
   const updateRound = useCallback(async (round) => {

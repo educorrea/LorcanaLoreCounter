@@ -24,7 +24,9 @@
   --gold: #e3c57a;
   --gold-dim: rgba(227, 197, 122, 0.55);
   --panel: #100c18;
-  --board: #e3c57a;
+  --board: #f3e0b4;
+  --board-top: #fbf3df;
+  --board-bottom: #e8cf96;
   --ink: #100c18;
   --ink-dim: rgba(16, 12, 24, 0.45);
 }
@@ -74,7 +76,8 @@
   gap: 28px;
   padding: 32px 12px 32px;
   min-height: 0;
-  background: var(--board);
+  background: linear-gradient(180deg, var(--board-top) 0%, var(--board) 46%, var(--board-bottom) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 244, 0.9), inset 0 -18px 28px rgba(120, 82, 24, 0.07);
   z-index: 1;
 }
 
@@ -281,7 +284,8 @@
   transform: translateX(-50%);
   display: flex;
   align-items: stretch;
-  background: var(--board);
+  background: linear-gradient(180deg, var(--board-top) 0%, var(--board) 55%, var(--board-bottom) 100%);
+  box-shadow: inset 0 -1px 0 rgba(150, 110, 40, 0.35), 0 8px 16px rgba(40, 24, 8, 0.12);
   border-radius: 0 0 16px 16px;
   overflow: hidden;
   min-width: 380px;

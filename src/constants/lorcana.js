@@ -17,9 +17,16 @@ export function formatRecord(record) {
   return `${wins}-${losses}-${draws}`;
 }
 
+export const NO_COLOR = "none";
+
 export function readColors(colors) {
   const list = Array.isArray(colors) ? colors.filter((id) => INK_BY_ID[id]) : [];
   return list.slice(0, 2);
+}
+
+export function colorsToStore(colors) {
+  const list = readColors(colors);
+  return list.length ? list : [NO_COLOR];
 }
 
 export function normalizeColors(colors) {
