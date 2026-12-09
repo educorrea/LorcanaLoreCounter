@@ -17,8 +17,13 @@ export function formatRecord(record) {
   return `${wins}-${losses}-${draws}`;
 }
 
-export function normalizeColors(colors) {
+export function readColors(colors) {
   const list = Array.isArray(colors) ? colors.filter((id) => INK_BY_ID[id]) : [];
+  return list.slice(0, 2);
+}
+
+export function normalizeColors(colors) {
+  const list = readColors(colors);
   if (list.length >= 2) return [list[0], list[1]];
   if (list.length === 1) return [list[0], list[0] === "amber" ? "amethyst" : "amber"];
   return ["amber", "amethyst"];

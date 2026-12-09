@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { ref, onValue, set, get, update } from "firebase/database";
 import { db } from "../firebase";
-import { normalizeColors } from "../constants/lorcana";
+import { readColors } from "../constants/lorcana";
 
 export const MAX_LORE = 20;
 
@@ -51,7 +51,7 @@ function normalizePlayer(player, fallbackName, fallbackColors) {
       losses: Number(player?.record?.losses) || 0,
       draws: Number(player?.record?.draws) || 0,
     },
-    colors: normalizeColors(player?.colors ?? fallbackColors),
+    colors: readColors(player?.colors ?? fallbackColors),
   };
 }
 
@@ -179,7 +179,7 @@ export function useGameState(matchId = "default") {
 
   const updateColors = useCallback(async (player, colors) => {
     const key = player === 1 ? "player1" : "player2";
-    await set(ref(db, `matches/${matchId}/${key}/colors`), normalizeColors(colors));
+    await set(ref(db, `matches/${matchId}/${key}/colors`), readColors(colors));
   }, [matchId]);
 
   const updateRound = useCallback(async (round) => {

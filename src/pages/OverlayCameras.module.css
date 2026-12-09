@@ -24,9 +24,9 @@
   --gold: #e3c57a;
   --gold-dim: rgba(227, 197, 122, 0.55);
   --panel: #100c18;
-  --board: #c5d3e6;
-  --ink: #1a2433;
-  --ink-dim: rgba(26, 36, 51, 0.45);
+  --board: #e3c57a;
+  --ink: #100c18;
+  --ink-dim: rgba(16, 12, 24, 0.45);
 }
 
 /* ── Laterais, de cima a baixo ── */
@@ -179,6 +179,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
+  color: var(--ink);
 }
 
 .hex {

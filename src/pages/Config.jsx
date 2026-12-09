@@ -37,7 +37,6 @@ function ColorPicker({ colors, onChange }) {
 
   const toggle = (id) => {
     if (selected.includes(id)) {
-      if (selected.length <= 1) return;
       onChange(selected.filter((c) => c !== id));
       return;
     }
@@ -49,24 +48,33 @@ function ColorPicker({ colors, onChange }) {
   };
 
   return (
-    <div className={styles.colorGrid}>
-      {LORCANA_INKS.map((ink) => {
-        const active = selected.includes(ink.id);
-        const order = selected.indexOf(ink.id);
-        return (
-          <button
-            key={ink.id}
-            type="button"
-            className={`${styles.colorBtn} ${active ? styles.colorBtnActive : ""}`}
-            onClick={() => toggle(ink.id)}
-            title={ink.label}
-          >
-            <span className={styles.colorSwatch} style={{ background: ink.hex }} />
-            <span className={styles.colorLabel}>{ink.label}</span>
-            {active && <span className={styles.colorOrder}>{order + 1}</span>}
-          </button>
-        );
-      })}
+    <div className={styles.colorPicker}>
+      <div className={styles.colorGrid}>
+        {LORCANA_INKS.map((ink) => {
+          const active = selected.includes(ink.id);
+          const order = selected.indexOf(ink.id);
+          return (
+            <button
+              key={ink.id}
+              type="button"
+              className={`${styles.colorBtn} ${active ? styles.colorBtnActive : ""}`}
+              onClick={() => toggle(ink.id)}
+              title={active ? `Tirar ${ink.label}` : ink.label}
+            >
+              <span className={styles.colorSwatch} style={{ background: ink.hex }} />
+              <span className={styles.colorLabel}>{ink.label}</span>
+              {active && <span className={styles.colorOrder}>{order + 1}</span>}
+            </button>
+          );
+        })}
+      </div>
+      <button
+        type="button"
+        className={`${styles.colorClear} ${selected.length === 0 ? styles.colorClearActive : ""}`}
+        onClick={() => onChange([])}
+      >
+        Sem cor
+      </button>
     </div>
   );
 }
@@ -125,7 +133,7 @@ function ConfigPlayerCard({
         ))}
       </div>
 
-      <label className={styles.fieldLabel}>Cores do deck (2)</label>
+      <label className={styles.fieldLabel}>Cores do deck</label>
       <ColorPicker
         colors={player.colors}
         onChange={(next) => onColorsChange(playerNum, next)}
