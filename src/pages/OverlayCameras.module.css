@@ -199,10 +199,14 @@
 }
 
 .brand {
-  width: 168px;
+  width: calc(100% + 24px);
   height: auto;
   margin-top: auto;
+  margin-left: -12px;
+  margin-right: -12px;
+  margin-bottom: -14px;
   display: block;
+  flex: 0 0 auto;
   pointer-events: none;
 }
 
