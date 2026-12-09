@@ -1,13 +1,13 @@
 import { useId } from "react";
-import { INK_BY_ID, normalizeColors } from "../constants/lorcana";
+import { INK_BY_ID, readColors } from "../constants/lorcana";
 
 /** Dual-ink hexagon — one badge, split vertically like Lorcana profile icons. */
 export default function InkDots({ colors, size = 20, className = "" }) {
   const uid = useId().replace(/:/g, "");
-  const [leftId, rightId] = normalizeColors(colors);
-  const left = INK_BY_ID[leftId]?.hex ?? "#F5C542";
-  const right = INK_BY_ID[rightId]?.hex ?? "#9B59B6";
-  const title = `${INK_BY_ID[leftId]?.label ?? leftId} / ${INK_BY_ID[rightId]?.label ?? rightId}`;
+  const [leftId, rightId] = readColors(colors);
+  const left = INK_BY_ID[leftId]?.hex ?? "transparent";
+  const right = rightId ? INK_BY_ID[rightId]?.hex ?? "transparent" : left;
+  const title = [leftId, rightId].filter(Boolean).map((id) => INK_BY_ID[id]?.label ?? id).join(" / ") || "Sem cor";
   const clipId = `ink-hex-${uid}`;
 
   // Flat-top hexagon path in a 40×40 viewBox

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useGameState } from "../hooks/useGameState";
 import { useSyncedTimer } from "../hooks/useSyncedTimer";
-import { INK_BY_ID, normalizeColors } from "../constants/lorcana";
+import { INK_BY_ID, readColors } from "../constants/lorcana";
 import styles from "./OverlayCameras.module.css";
 
 const STAGE_W = 1920;
@@ -63,11 +63,18 @@ function spacedRecord(record) {
   return `${wins} - ${losses} - ${draws}`;
 }
 
+const EMPTY_HEX = "20,2 36,11 36,29 20,38 4,29 4,11";
+
 function InkHex({ id }) {
   const ink = INK_BY_ID[id];
-  return (
-    <img className={styles.hex} src={INK_ICON[id] ?? INK_ICON.amber} alt={ink?.label ?? id} />
-  );
+  if (!ink) {
+    return (
+      <svg className={styles.hex} viewBox="0 0 40 40" role="img" aria-label="Cor desconhecida">
+        <polygon points={EMPTY_HEX} fill="none" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    );
+  }
+  return <img className={styles.hex} src={INK_ICON[id]} alt={ink.label} />;
 }
 
 function Diamond({ filled }) {
@@ -165,7 +172,7 @@ function CameraWell({ guide, index }) {
 
 function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index }) {
   const won = player.lore >= MAX_LORE;
-  const [inkA, inkB] = normalizeColors(player.colors);
+  const [inkA, inkB] = readColors(player.colors);
   const main = (
     <div className={styles.main}>
       <CameraWell guide={guide} index={index} />

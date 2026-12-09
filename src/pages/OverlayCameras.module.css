@@ -24,6 +24,11 @@
   --gold: #e3c57a;
   --gold-dim: rgba(227, 197, 122, 0.55);
   --panel: #100c18;
+  --board: #f3e0b4;
+  --board-top: #fbf3df;
+  --board-bottom: #e8cf96;
+  --ink: #100c18;
+  --ink-dim: rgba(16, 12, 24, 0.45);
 }
 
 /* ── Laterais, de cima a baixo ── */
@@ -33,7 +38,7 @@
   bottom: 0;
   display: flex;
   align-items: stretch;
-  width: 264px;
+  width: 274px;
 }
 
 .railLeft {
@@ -51,8 +56,8 @@
 }
 
 .main {
-  width: 214px;
-  flex: 0 0 214px;
+  width: 224px;
+  flex: 0 0 224px;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -71,7 +76,8 @@
   gap: 28px;
   padding: 32px 12px 32px;
   min-height: 0;
-  background: var(--panel);
+  background: linear-gradient(180deg, var(--board-top) 0%, var(--board) 46%, var(--board-bottom) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 244, 0.9), inset 0 -18px 28px rgba(120, 82, 24, 0.07);
   z-index: 1;
 }
 
@@ -88,7 +94,7 @@
 }
 
 .won .name {
-  color: #fff6df;
+  color: #0c1428;
 }
 
 /* ── Câmera em pé. O miolo fica transparente de propósito. ── */
@@ -135,7 +141,7 @@
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--ink);
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -146,7 +152,7 @@
   font-size: 26px;
   font-weight: 800;
   letter-spacing: 0.6px;
-  color: var(--gold);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -161,13 +167,13 @@
 .ornament span {
   flex: 1;
   height: 1px;
-  background: var(--gold-dim);
+  background: var(--ink-dim);
 }
 
 .ornament i {
   width: 6px;
   height: 6px;
-  background: var(--gold);
+  background: var(--ink);
   transform: rotate(45deg);
   flex: 0 0 auto;
 }
@@ -176,6 +182,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
+  color: var(--ink);
 }
 
 .hex {
@@ -193,13 +200,13 @@
 
 .diamond polygon {
   fill: transparent;
-  stroke: var(--gold);
+  stroke: var(--ink);
   stroke-width: 1.4;
 }
 
 .diamondFilled polygon {
-  fill: var(--gold);
-  stroke: var(--gold);
+  fill: var(--ink);
+  stroke: var(--ink);
 }
 
 /* ── Trilha 20 → 0 ── */
