@@ -24,6 +24,9 @@
   --gold: #e3c57a;
   --gold-dim: rgba(227, 197, 122, 0.55);
   --panel: #100c18;
+  --board: #c5d3e6;
+  --ink: #1a2433;
+  --ink-dim: rgba(26, 36, 51, 0.45);
 }
 
 /* ── Laterais, de cima a baixo ── */
@@ -33,7 +36,7 @@
   bottom: 0;
   display: flex;
   align-items: stretch;
-  width: 264px;
+  width: 274px;
 }
 
 .railLeft {
@@ -51,8 +54,8 @@
 }
 
 .main {
-  width: 214px;
-  flex: 0 0 214px;
+  width: 224px;
+  flex: 0 0 224px;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -71,7 +74,7 @@
   gap: 28px;
   padding: 32px 12px 32px;
   min-height: 0;
-  background: var(--panel);
+  background: var(--board);
   z-index: 1;
 }
 
@@ -88,7 +91,7 @@
 }
 
 .won .name {
-  color: #fff6df;
+  color: #0c1428;
 }
 
 /* ── Câmera em pé. O miolo fica transparente de propósito. ── */
@@ -135,7 +138,7 @@
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--ink);
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -146,7 +149,7 @@
   font-size: 26px;
   font-weight: 800;
   letter-spacing: 0.6px;
-  color: var(--gold);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -161,13 +164,13 @@
 .ornament span {
   flex: 1;
   height: 1px;
-  background: var(--gold-dim);
+  background: var(--ink-dim);
 }
 
 .ornament i {
   width: 6px;
   height: 6px;
-  background: var(--gold);
+  background: var(--ink);
   transform: rotate(45deg);
   flex: 0 0 auto;
 }
@@ -193,13 +196,13 @@
 
 .diamond polygon {
   fill: transparent;
-  stroke: var(--gold);
+  stroke: var(--ink);
   stroke-width: 1.4;
 }
 
 .diamondFilled polygon {
-  fill: var(--gold);
-  stroke: var(--gold);
+  fill: var(--ink);
+  stroke: var(--ink);
 }
 
 /* ── Trilha 20 → 0 ── */
@@ -277,7 +280,7 @@
   transform: translateX(-50%);
   display: flex;
   align-items: stretch;
-  background: var(--panel);
+  background: var(--board);
   border-radius: 0 0 16px 16px;
   overflow: hidden;
   min-width: 380px;
@@ -297,7 +300,7 @@
 .roundDivider {
   width: 1px;
   margin: 12px 0;
-  background: rgba(227, 197, 122, 0.35);
+  background: var(--ink-dim);
 }
 
 .roundLabel {
@@ -305,7 +308,7 @@
   font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -313,10 +316,10 @@
 .timeValue {
   font-size: 26px;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 .timeExpired {
-  color: #f0a3a8;
+  color: #8d3040;
 }
