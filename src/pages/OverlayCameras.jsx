@@ -189,6 +189,7 @@ function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index 
           <InkHex id={inkB} />
         </div>
         <SeriesDiamonds playerKey={playerKey} series={series} winsNeeded={winsNeeded} />
+        <img className={styles.brand} src="/brand/inkterior.png" alt="Inkterior" />
       </div>
     </div>
   );
