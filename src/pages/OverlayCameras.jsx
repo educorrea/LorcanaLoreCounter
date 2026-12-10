@@ -207,15 +207,21 @@ function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index 
   );
 }
 
-function RoundClock({ round, timer }) {
+function RoundClock({ round, timer, logoSrc }) {
   const { label, expired } = useSyncedTimer(timer);
   return (
-    <div className={styles.roundBar}>
+    <div className={`${styles.roundBar} ${logoSrc ? styles.roundBarPartner : ""}`}>
       <div className={styles.roundBlock}>
         <span className={styles.roundLabel}>Rodada</span>
         <span className={styles.roundValue}>{round}</span>
       </div>
-      <div className={styles.roundDivider} />
+      {logoSrc ? (
+        <div className={styles.partnerMark}>
+          <img src={logoSrc} alt="" />
+        </div>
+      ) : (
+        <div className={styles.roundDivider} />
+      )}
       <div className={styles.roundBlock}>
         <span className={styles.roundLabel}>Tempo</span>
         <span className={`${styles.timeValue} ${expired ? styles.timeExpired : ""}`}>{label}</span>
@@ -224,7 +230,7 @@ function RoundClock({ round, timer }) {
   );
 }
 
-export default function OverlayCameras() {
+export default function OverlayCameras({ logoSrc = null }) {
   const [searchParams] = useSearchParams();
   const guide = searchParams.has("guia");
   const demo = searchParams.has("demo");
@@ -250,7 +256,7 @@ export default function OverlayCameras() {
     <div className={styles.viewport}>
       <div className={styles.scaleBox} style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
         <div className={styles.stage} data-stage style={{ transform: `scale(${scale})` }}>
-          <RoundClock round={state.round} timer={state.timer} />
+          <RoundClock round={state.round} timer={state.timer} logoSrc={logoSrc} />
           <PlayerRail
             side="left"
             index={1}

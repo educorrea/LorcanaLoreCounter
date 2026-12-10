@@ -4,6 +4,7 @@ import { useSyncedTimer } from "../hooks/useSyncedTimer";
 import { usePwaManifest } from "../hooks/usePwaManifest";
 import { LORCANA_INKS } from "../constants/lorcana";
 import { SignOutButton } from "../auth/LoginGate";
+import ConfigEvento from "./ConfigEvento";
 import styles from "./Controller.module.css";
 
 function NumberPicker({ value, min = 0, max = 99, onChange, ariaLabel }) {
@@ -153,6 +154,7 @@ export default function Config() {
     setSeriesType, resetMatch, undoLastAction,
   } = useGameState("partida1", { seedIfEmpty: true });
 
+  const [tab, setTab] = useState("partida");
   const canUndo = Boolean(gameState.lastAction);
 
   const seriesType = gameState.series?.type ?? "BO3";
@@ -174,7 +176,30 @@ export default function Config() {
         </div>
       </header>
 
-      {loading ? (
+      <div className={styles.tabs} role="tablist">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "partida"}
+          className={`${styles.tabBtn} ${tab === "partida" ? styles.tabBtnActive : ""}`}
+          onClick={() => setTab("partida")}
+        >
+          Partida
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "evento"}
+          className={`${styles.tabBtn} ${tab === "evento" ? styles.tabBtnActive : ""}`}
+          onClick={() => setTab("evento")}
+        >
+          Evento
+        </button>
+      </div>
+
+      {tab === "evento" ? (
+        <ConfigEvento />
+      ) : loading ? (
         <div className={styles.loading}>Conectando...</div>
       ) : (
         <div className={styles.configMain}>
