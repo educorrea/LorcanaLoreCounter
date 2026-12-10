@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "operators": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": false
+      }
+    },
+    "matches": {
+      ".read": true,
+      "$matchId": {
+        ".write": "auth != null && root.child('operators').child(auth.uid).val() === true"
+      }
+    }
+  }
+}

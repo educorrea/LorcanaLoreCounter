@@ -3,6 +3,7 @@ import { useSyncedTimer } from "../hooks/useSyncedTimer";
 import { usePwaManifest } from "../hooks/usePwaManifest";
 import { formatRecord } from "../constants/lorcana";
 import InkDots from "../components/InkDots";
+import { SignOutButton } from "../auth/LoginGate";
 import shared from "./Controller.module.css";
 import styles from "./Contador.module.css";
 
@@ -108,7 +109,7 @@ export default function Contador() {
     gameState, connected, loading,
     updateLore, recordWin, undoLastAction,
     MAX_LORE, WINS_NEEDED,
-  } = useGameState("partida1");
+  } = useGameState("partida1", { seedIfEmpty: true });
 
   const timer = useSyncedTimer(gameState.timer);
   const canUndo = Boolean(gameState.lastAction);
@@ -131,6 +132,7 @@ export default function Contador() {
           Desfazer
         </button>
         <div className={styles.statusWrap}>
+          <SignOutButton />
           <span className={`${styles.dot} ${connected ? styles.dotOnline : styles.dotOffline}`} />
           <span className={styles.status}>{connected ? "Online" : "Offline"}</span>
         </div>
