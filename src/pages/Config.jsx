@@ -3,6 +3,7 @@ import { useGameState } from "../hooks/useGameState";
 import { useSyncedTimer } from "../hooks/useSyncedTimer";
 import { usePwaManifest } from "../hooks/usePwaManifest";
 import { LORCANA_INKS } from "../constants/lorcana";
+import { SignOutButton } from "../auth/LoginGate";
 import styles from "./Controller.module.css";
 
 function NumberPicker({ value, min = 0, max = 99, onChange, ariaLabel }) {
@@ -150,7 +151,7 @@ export default function Config() {
     updateName, updateRecord, updateColors, updateRound,
     setTimerDuration, startTimer, pauseTimer, resetTimer,
     setSeriesType, resetMatch, undoLastAction,
-  } = useGameState("partida1");
+  } = useGameState("partida1", { seedIfEmpty: true });
 
   const canUndo = Boolean(gameState.lastAction);
 
@@ -167,6 +168,7 @@ export default function Config() {
           <span className={styles.subtitle}>Config</span>
         </div>
         <div className={styles.headerRight}>
+          <SignOutButton />
           <span className={`${styles.dot} ${connected ? styles.dotOnline : styles.dotOffline}`} />
           <span className={styles.status}>{connected ? "Online" : "Offline"}</span>
         </div>

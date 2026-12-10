@@ -119,7 +119,8 @@ function normalizeRound(round) {
   return "1";
 }
 
-export function useGameState(matchId = "default") {
+export function useGameState(matchId = "default", options = {}) {
+  const seedIfEmpty = Boolean(options.seedIfEmpty);
   const [gameState, setGameState] = useState(defaultState);
   const [connected, setConnected] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -138,8 +139,8 @@ export function useGameState(matchId = "default") {
       if (data) {
         setGameState(normalizeState(data));
       } else {
-        set(matchRef, defaultState);
         setGameState(defaultState);
+        if (seedIfEmpty) set(matchRef, defaultState).catch(() => {});
       }
     });
 
@@ -147,7 +148,7 @@ export function useGameState(matchId = "default") {
       unsub();
       connectedUnsub();
     };
-  }, [matchId]);
+  }, [matchId, seedIfEmpty]);
 
   const updateLore = useCallback(async (player, delta) => {
     const snap = await get(matchRef);
