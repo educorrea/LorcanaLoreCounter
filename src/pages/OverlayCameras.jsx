@@ -207,6 +207,16 @@ function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index 
   );
 }
 
+const LOGO_MAX_W = 280;
+const LOGO_MAX_H = 86;
+
+function fitLogo(img) {
+  if (!img?.naturalWidth || !img?.naturalHeight) return;
+  const scale = Math.min(1, LOGO_MAX_W / img.naturalWidth, LOGO_MAX_H / img.naturalHeight);
+  img.style.width = `${Math.round(img.naturalWidth * scale)}px`;
+  img.style.height = `${Math.round(img.naturalHeight * scale)}px`;
+}
+
 function RoundClock({ round, timer, logoSrc, light = false }) {
   const { label, expired } = useSyncedTimer(timer);
   return (
@@ -217,7 +227,7 @@ function RoundClock({ round, timer, logoSrc, light = false }) {
       </div>
       {logoSrc ? (
         <div className={styles.partnerMark}>
-          <img src={logoSrc} alt="" />
+          <img src={logoSrc} alt="" onLoad={(event) => fitLogo(event.currentTarget)} />
         </div>
       ) : (
         <div className={styles.roundDivider} />
