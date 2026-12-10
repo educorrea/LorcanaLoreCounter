@@ -342,27 +342,56 @@
 }
 
 .roundBarPartner {
-  overflow: visible;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  width: max-content;
   min-width: 0;
-  padding: 6px 16px 8px;
+  padding: 8px 16px 10px;
+}
+
+.roundBarPartner .roundBlock {
+  flex: 0 0 auto;
+  padding: 4px 14px;
 }
 
 .partnerMark {
-  width: 280px;
-  height: 112px;
-  margin: -8px 0 -42px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
+  max-width: 480px;
+  max-height: 132px;
   z-index: 3;
 }
 
 .partnerMark img {
-  width: 100%;
-  height: 100%;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 480px;
+  max-height: 120px;
   object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+}
+
+.roundBarLight {
+  background: var(--gold);
+}
+
+.roundBarLight .roundLabel,
+.roundBarLight .roundValue,
+.roundBarLight .timeValue {
+  color: var(--panel);
+}
+
+.roundBarLight .roundDivider {
+  background: rgba(16, 12, 24, 0.35);
+}
+
+.roundBarLight .timeExpired {
+  color: #8f1d2c;
+}
+
+.roundBarLight .partnerMark img {
+  filter: drop-shadow(0 2px 3px rgba(16, 12, 24, 0.28));
 }

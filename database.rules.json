@@ -21,6 +21,9 @@
         },
         "updatedAt": {
           ".validate": "newData.isNumber()"
+        },
+        "theme": {
+          ".validate": "newData.isString() && (newData.val() == 'dark' || newData.val() == 'light')"
         }
       }
     }

@@ -207,10 +207,10 @@ function PlayerRail({ side, player, playerKey, series, winsNeeded, guide, index 
   );
 }
 
-function RoundClock({ round, timer, logoSrc }) {
+function RoundClock({ round, timer, logoSrc, light = false }) {
   const { label, expired } = useSyncedTimer(timer);
   return (
-    <div className={`${styles.roundBar} ${logoSrc ? styles.roundBarPartner : ""}`}>
+    <div className={`${styles.roundBar} ${logoSrc ? styles.roundBarPartner : ""} ${light ? styles.roundBarLight : ""}`}>
       <div className={styles.roundBlock}>
         <span className={styles.roundLabel}>Rodada</span>
         <span className={styles.roundValue}>{round}</span>
@@ -230,7 +230,7 @@ function RoundClock({ round, timer, logoSrc }) {
   );
 }
 
-export default function OverlayCameras({ logoSrc = null }) {
+export default function OverlayCameras({ logoSrc = null, light = false }) {
   const [searchParams] = useSearchParams();
   const guide = searchParams.has("guia");
   const demo = searchParams.has("demo");
@@ -256,7 +256,7 @@ export default function OverlayCameras({ logoSrc = null }) {
     <div className={styles.viewport}>
       <div className={styles.scaleBox} style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
         <div className={styles.stage} data-stage style={{ transform: `scale(${scale})` }}>
-          <RoundClock round={state.round} timer={state.timer} logoSrc={logoSrc} />
+          <RoundClock round={state.round} timer={state.timer} logoSrc={logoSrc} light={light} />
           <PlayerRail
             side="left"
             index={1}
