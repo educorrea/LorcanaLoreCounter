@@ -70,6 +70,8 @@ O e-mail do Firebase avisando que o modo de teste expira não é cobrança. O pl
 4. Entre no Contador. A primeira vez mostra o UID da conta. No banco, crie `operators / {uid}` com o valor `true` (booleano, sem aspas)
 5. Para mais alguém, repita o usuário no Authentication e crie outro `operators/{uid}`
 
+A logo de um evento na loja fica em `broadcast/partner`. O mesmo arquivo de regras libera essa gravação. Sem publicar de novo, a aba Evento não consegue salvar a imagem.
+
 Quem não está nessa lista vê a tela de login. Quem está entra e o celular lembra a sessão. O placar só pode ser alterado por essas contas. Sem publicar as regras, a tela de login existe, mas o banco continua aberto.
 
 ### 5. Deploy no Vercel (gratuito)

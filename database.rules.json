@@ -11,6 +11,18 @@
       "$matchId": {
         ".write": "auth != null && root.child('operators').child(auth.uid).val() === true"
       }
+    },
+    "broadcast": {
+      "partner": {
+        ".read": true,
+        ".write": "auth != null && root.child('operators').child(auth.uid).val() === true",
+        "logo": {
+          ".validate": "newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length > 30 && newData.val().length <= 350000"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        }
+      }
     }
   }
 }

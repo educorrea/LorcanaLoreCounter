@@ -340,3 +340,29 @@
 .timeExpired {
   color: #f0a3a8;
 }
+
+.roundBarPartner {
+  overflow: visible;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 16px 8px;
+}
+
+.partnerMark {
+  width: 280px;
+  height: 112px;
+  margin: -8px 0 -42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  z-index: 3;
+}
+
+.partnerMark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+}
