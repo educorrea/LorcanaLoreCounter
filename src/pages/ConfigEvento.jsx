@@ -54,7 +54,7 @@ export default function ConfigEvento() {
       <section className={styles.configSection}>
         <h2 className={styles.configTitle}>Logo da loja</h2>
         <p className={styles.overlayHint}>
-          Ela entra no centro, entre a rodada e o tempo, só no overlay do evento. O de câmeras continua igual.
+          Ela entra num espaço fixo no centro, entre a rodada e o tempo. A imagem é ajustada para caber ali, e o menu não muda de tamanho. O overlay de câmeras continua igual.
         </p>
         <div className={`${styles.logoPreview} ${theme === "light" ? styles.logoPreviewLight : ""}`}>
           {logo ? (
