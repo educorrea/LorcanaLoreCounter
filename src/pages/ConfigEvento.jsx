@@ -12,7 +12,7 @@ function saveError(error) {
 }
 
 export default function ConfigEvento() {
-  const { logo, ready, saveLogo, clearLogo } = usePartnerLogo();
+  const { logo, theme, ready, saveLogo, clearLogo, saveTheme } = usePartnerLogo();
   const inputRef = useRef(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -56,11 +56,13 @@ export default function ConfigEvento() {
         <p className={styles.overlayHint}>
           Ela entra no centro, entre a rodada e o tempo, só no overlay do evento. O de câmeras continua igual.
         </p>
-        <div className={styles.logoPreview}>
+        <div className={`${styles.logoPreview} ${theme === "light" ? styles.logoPreviewLight : ""}`}>
           {logo ? (
             <img src={logo} alt="Logo enviada" />
           ) : (
-            <span className={styles.logoEmpty}>{ready ? "Nenhuma logo ainda" : "Carregando..."}</span>
+            <span className={`${styles.logoEmpty} ${theme === "light" ? styles.logoEmptyLight : ""}`}>
+              {ready ? "Nenhuma logo ainda" : "Carregando..."}
+            </span>
           )}
         </div>
         <input
@@ -82,6 +84,29 @@ export default function ConfigEvento() {
         </div>
         {saved && <p className={styles.overlayHint}>Logo no ar.</p>}
         {error && <p className={styles.logoError}>{error}</p>}
+      </section>
+
+      <section className={styles.configSection}>
+        <h2 className={styles.configTitle}>Centro</h2>
+        <div className={styles.seriesSelector}>
+          <button
+            type="button"
+            className={`${styles.seriesBtn} ${theme !== "light" ? styles.seriesBtnActive : ""}`}
+            onClick={() => saveTheme("dark").catch((err) => setError(saveError(err)))}
+          >
+            Layout escuro
+          </button>
+          <button
+            type="button"
+            className={`${styles.seriesBtn} ${theme === "light" ? styles.seriesBtnActive : ""}`}
+            onClick={() => saveTheme("light").catch((err) => setError(saveError(err)))}
+          >
+            Layout claro
+          </button>
+        </div>
+        <p className={styles.overlayHint}>
+          No claro, o centro fica dourado e as letras vão para o azul escuro. A logo com escrita preta aparece em cima dele.
+        </p>
       </section>
 
       <section className={styles.configSection}>
